@@ -1,6 +1,7 @@
 # Walk & Talk Event — Event Platform
 
 #Find site at this ip
+
 https://walkandtalk.duckdns.org/
 
 An approval-first event management and ticketing platform (Luma-style). An admin
