@@ -25,7 +25,7 @@ const app = express();
 // the rate limiter see real client IPs instead of 127.0.0.1.
 app.set("trust proxy", 1);
 
-const corsOrigins = (process.env.CORS_ORIGIN ?? "http://localhost:5173")
+const corsOrigins = (process.env.CORS_ORIGIN ?? "https://walkandtalkevent-frontend.vercel.app")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
