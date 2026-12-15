@@ -1,6 +1,6 @@
 # Walk & Talk Event — Event Platform
 
-**Live site:** https://walkandtalk.duckdns.org/
+**Live site:** coming soon
 
 An approval-first event management and ticketing platform (Luma-style). An admin
 publishes events; customers request tickets; the admin reviews each request and
