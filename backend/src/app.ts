@@ -12,6 +12,7 @@ import ticketRoutes from "./routes/ticket.routes";
 import ticketRequestRoutes from "./routes/ticketRequest.routes";
 import invitesRoutes from "./routes/invites.routes";
 import communityRoutes from "./routes/community.routes";
+import cronRoutes from "./routes/cron.routes";
 import { razorpayWebhookController } from "./controllers/webhook.controller";
 import { UPLOAD_ROOT_DIR } from "./config/upload";
 import {
@@ -50,6 +51,7 @@ app.use(
           "https://instagram.com",
         ],
         connectSrc: ["'self'", "https://api.razorpay.com", "https://lumberjack.razorpay.com"],
+        mediaSrc: ["'self'", "https:"],
         imgSrc: ["'self'", "data:", "https:"],
       },
     },
@@ -113,6 +115,7 @@ app.use("/api/events", eventRoutes);
 app.use("/api/ticket-requests", ticketRequestRoutes);
 app.use("/api/invites", invitesRoutes);
 app.use("/api/community", communityRoutes);
+app.use("/api/cron", cronRoutes);
 app.use(
   "/uploads",
   express.static(UPLOAD_ROOT_DIR, {
