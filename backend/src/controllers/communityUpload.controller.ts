@@ -1,7 +1,8 @@
 import type { Request, Response } from "express";
-import { handleUpload } from "@vercel/blob";
-import { badRequest, unauthorized } from "../utils/AppError";
+import { handleUpload } from "@vercel/blob/client";
+import { unauthorized } from "../utils/AppError";
 import { asyncHandler } from "../utils/asyncHandler";
+import type { AuthenticatedRequest } from "../middleware/auth.middleware";
 
 export const BLOB_UPLOAD_ENABLED = Boolean(
   process.env.BLOB_READ_WRITE_TOKEN,
@@ -17,42 +18,32 @@ const ALLOWED_TYPES = [
   "video/quicktime",
 ];
 
+const MAX_SIZE_BYTES = 200 * 1024 * 1024; // 200 MB (direct-to-Blob, not limited by function body)
+
 /**
- * Vercel Blob upload: the client (@vercel/blob's `upload()`) streams the
- * file directly to Blob storage; this endpoint only authorizes and mints
- * the token — the app function never sees the bytes (no 4.5MB limit).
+ * Vercel Blob upload: the client (@vercel/blob/client's `upload()`) streams
+ * the file directly to Blob storage; this endpoint only authorizes the
+ * admin and mints the client token — the function never sees the bytes.
  */
 export const communityUploadTokenController = asyncHandler(
   async (req: Request, res: Response) => {
-    if (!req.user) throw unauthorized();
+    const authReq = req as AuthenticatedRequest;
+    if (!authReq.user) throw unauthorized();
 
     const jsonResponse = await handleUpload({
-      body: req.body as Parameters<typeof handleUpload>[0]["body"],
+      body: req.body,
       request: req,
-      token: process.env.BLOB_READ_WRITE_TOKEN as string,
-      onBeforeGenerateToken: async (pathname) => {
-        // Authorization check happens here so only admins get tokens.
-        const auth = req.headers.authorization ?? "";
-        if (!auth.startsWith("Bearer ") || !req.user) {
-          throw unauthorized();
-        }
+      onBeforeGenerateToken: async (pathname: string) => {
+        void pathname;
         return {
           allowedContentTypes: ALLOWED_TYPES,
+          maximumSizeInBytes: MAX_SIZE_BYTES,
           addRandomSuffix: true,
-          tokenPayload: JSON.stringify({
-            adminId: req.user.userId,
-            pathname,
-          }),
+          tokenPayload: JSON.stringify({ adminId: authReq.user?.userId }),
         };
-      },
-      onUploadCompleted: async () => {
-        // Nothing extra to record — the post row is created separately.
       },
     });
 
     return res.status(200).json(jsonResponse);
   },
 );
-
-export const blobUploadNotConfigured = () =>
-  badRequest("Blob uploads are not configured on this deployment");

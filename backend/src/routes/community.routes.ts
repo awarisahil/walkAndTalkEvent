@@ -9,7 +9,7 @@ import {
   communityUploadTokenController,
   BLOB_UPLOAD_ENABLED,
 } from "../controllers/communityUpload.controller";
-import { communityUpload } from "../config/upload";
+import { createCommunityUpload } from "../config/upload";
 import { authenticate } from "../middleware/auth.middleware";
 import { authorize } from "../middleware/role.middleware";
 
@@ -18,7 +18,8 @@ const router = Router();
 router.get("/", listCommunityPostsController);
 
 // Media upload: Vercel Blob (direct client upload) when BLOB_READ_WRITE_TOKEN
-// is configured, local disk (multer) otherwise.
+// is configured; local disk (multer) on self-hosted deployments. On Vercel
+// without a Blob store the route stays unmounted (uploads unavailable).
 if (BLOB_UPLOAD_ENABLED) {
   router.post(
     "/upload",
@@ -26,12 +27,12 @@ if (BLOB_UPLOAD_ENABLED) {
     authorize("ADMIN"),
     communityUploadTokenController,
   );
-} else {
+} else if (process.env.VERCEL !== "1") {
   router.post(
     "/upload",
     authenticate,
     authorize("ADMIN"),
-    communityUpload.single("file"),
+    createCommunityUpload().single("file"),
     uploadCommunityMediaController,
   );
 }
