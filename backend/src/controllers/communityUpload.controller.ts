@@ -4,9 +4,8 @@ import { unauthorized } from "../utils/AppError";
 import { asyncHandler } from "../utils/asyncHandler";
 import type { AuthenticatedRequest } from "../middleware/auth.middleware";
 
-export const BLOB_UPLOAD_ENABLED = Boolean(
-  process.env.BLOB_READ_WRITE_TOKEN,
-);
+export const BLOB_UPLOAD_ENABLED =
+  process.env.VERCEL === "1" || Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 
 const ALLOWED_TYPES = [
   "image/jpeg",
@@ -33,6 +32,11 @@ export const communityUploadTokenController = asyncHandler(
     const jsonResponse = await handleUpload({
       body: req.body,
       request: req,
+      // Explicit token when provided; otherwise the SDK uses the store
+      // connected to this Vercel project automatically.
+      ...(process.env.BLOB_READ_WRITE_TOKEN
+        ? { token: process.env.BLOB_READ_WRITE_TOKEN }
+        : {}),
       onBeforeGenerateToken: async (pathname: string) => {
         void pathname;
         return {
