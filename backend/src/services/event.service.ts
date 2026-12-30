@@ -122,6 +122,18 @@ async function withAvailability<
     occupied.map((o) => [o.eventId, o._count._all]),
   );
 
+  const tickets = await prisma.ticket.groupBy({
+    by: ["eventId"],
+    where: {
+      eventId: { in: events.map((e) => e.id) },
+      status: { in: ["ACTIVE", "USED"] },
+    },
+    _count: { _all: true },
+  });
+  const ticketsByEvent = new Map(
+    tickets.map((t) => [t.eventId, t._count._all]),
+  );
+
   return events.map((event) => ({
     ...event,
     occupied: occupiedByEvent.get(event.id) ?? 0,
@@ -129,6 +141,7 @@ async function withAvailability<
       0,
       event.capacity - (occupiedByEvent.get(event.id) ?? 0),
     ),
+    attendeeCount: ticketsByEvent.get(event.id) ?? 0,
   }));
 }
 
