@@ -1,0 +1,11 @@
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.share-btn.is-copied {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}

@@ -10,6 +10,7 @@ import ErrorState from "../components/ErrorState";
 import Spinner from "../components/Spinner";
 import StatusBadge from "../components/StatusBadge";
 import UpiQrPay from "../components/UpiQrPay";
+import ShareButton from "../components/ShareButton";
 import { useAsyncData } from "../hooks/useAsyncData";
 import type { Event, InviteState } from "../types";
 import { formatDateTime, formatEventTime, formatINR } from "../utils/format";
@@ -136,13 +137,29 @@ export default function EventDetailPage() {
                 ? "This event is fully booked."
                 : `${event.available} of ${event.capacity} spots left`}
             </p>
+            {event.attendeeCount > 0 ? (
+              <p className="event-going-line">
+                <span className="going-chips" aria-hidden="true">
+                  <span className="going-chip" />
+                  <span className="going-chip" />
+                  <span className="going-chip" />
+                </span>
+                <span className="muted">
+                  {event.attendeeCount}{" "}
+                  {event.attendeeCount === 1 ? "person is" : "people are"} going
+                </span>
+              </p>
+            ) : null}
           </section>
         </div>
 
         <aside className="event-detail-aside">
           <div className="card event-cta-card">
-            <div className="event-cta-price">
-              {price === 0 ? "Free" : formatINR(event.ticketPrice)}
+            <div className="event-cta-top">
+              <div className="event-cta-price">
+                {price === 0 ? "Free" : formatINR(event.ticketPrice)}
+              </div>
+              <ShareButton eventTitle={event.title} />
             </div>
             <p className="event-cta-meta muted">
               {formatDateTime(event.date)} · {event.venue}

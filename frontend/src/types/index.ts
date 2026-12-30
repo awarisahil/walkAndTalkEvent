@@ -38,6 +38,8 @@ export interface Event {
   updatedAt: string;
   occupied: number;
   available: number;
+  /** Confirmed (paid) ticket holders — public social-proof count. */
+  attendeeCount: number;
 }
 
 export interface EventListMeta {
