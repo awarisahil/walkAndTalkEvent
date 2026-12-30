@@ -88,9 +88,9 @@
 
 .community-media-video {
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
   display: block;
-  background: var(--color-text);
+  background: #0c0a09;
 }
 
 /* Hover affordance: hint that the media opens full-view */

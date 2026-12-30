@@ -96,3 +96,40 @@
   font-weight: 600;
   font-size: 0.85rem;
 }
+
+.event-card-going {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.going-chips {
+  display: inline-flex;
+}
+
+.going-chip {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-bg-muted);
+  border: 2px solid var(--color-surface);
+  margin-left: -6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.going-chip:first-child {
+  margin-left: 0;
+}
+
+.going-chip::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}

@@ -53,6 +53,17 @@ export default function EventCard({ event, myRequest }: EventCardProps) {
         <h3 className="event-card-title">{event.title}</h3>
         <p className="event-card-venue">{event.venue}</p>
 
+        {event.attendeeCount > 0 ? (
+          <p className="event-card-going" aria-label={`${event.attendeeCount} people going`}>
+            <span className="going-chips" aria-hidden="true">
+              <span className="going-chip" />
+              <span className="going-chip" />
+              <span className="going-chip" />
+            </span>
+            {event.attendeeCount} going
+          </p>
+        ) : null}
+
         <div className="event-card-footer">
           <span className="event-card-price">
             {price === 0 ? "Free" : formatINR(event.ticketPrice)}
