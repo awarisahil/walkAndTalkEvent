@@ -5,6 +5,7 @@ import EmptyState from "../components/EmptyState";
 import ErrorState from "../components/ErrorState";
 import MediaLightbox from "../components/MediaLightbox";
 import { useAsyncData } from "../hooks/useAsyncData";
+import { instagramShortcode } from "../utils/instagram";
 import type { CommunityMediaType, CommunityPost } from "../types";
 import { formatDate } from "../utils/format";
 import "./CommunityPage.css";
@@ -31,7 +32,9 @@ function CommunityCard({
   post: CommunityPost;
   onExpand: (post: CommunityPost) => void;
 }) {
-  const expandable = post.mediaType !== "INSTAGRAM";
+  // Instagram-URL posts (any type) embed interactively in-grid — no lightbox.
+  const isInstagramUrl = Boolean(instagramShortcode(post.mediaUrl));
+  const expandable = post.mediaType !== "INSTAGRAM" && !isInstagramUrl;
 
   function openViewer() {
     if (expandable) onExpand(post);

@@ -41,13 +41,18 @@ interface CommunityMediaProps {
 
 /** Renders the media payload of a community post according to its type. */
 export default function CommunityMedia({ post, variant = "grid" }: CommunityMediaProps) {
-  const isGridInstagram = post.mediaType === "INSTAGRAM" && variant === "grid";
+  // Any post whose URL is an Instagram post/reel link renders as an
+  // Instagram embed — regardless of the declared media type. (Reels URLs
+  // saved as "VIDEO" can't play in a <video> tag; the embed can.)
+  const igShortcode = instagramShortcode(post.mediaUrl);
+  const isInstagramUrl = Boolean(igShortcode);
+  const isGridInstagram = isInstagramUrl && variant === "grid";
 
   useEffect(() => {
     if (isGridInstagram) processInstagramEmbeds();
   }, [isGridInstagram]);
 
-  if (post.mediaType === "PHOTO") {
+  if (post.mediaType === "PHOTO" && !isInstagramUrl) {
     return (
       <img
         className="community-media-img"
@@ -58,7 +63,7 @@ export default function CommunityMedia({ post, variant = "grid" }: CommunityMedi
     );
   }
 
-  if (post.mediaType === "VIDEO") {
+  if (post.mediaType === "VIDEO" && !isInstagramUrl) {
     if (variant === "thumb") {
       return (
         <video className="community-media-video" src={post.mediaUrl} muted preload="metadata" />
@@ -69,8 +74,8 @@ export default function CommunityMedia({ post, variant = "grid" }: CommunityMedi
     );
   }
 
-  // INSTAGRAM
-  const shortcode = instagramShortcode(post.mediaUrl);
+  // Instagram URL (INSTAGRAM posts, or PHOTO/VIDEO posts with Instagram links)
+  const shortcode = igShortcode;
   if (shortcode && isGridInstagram) {
     // Official oEmbed-style markup: embed.js finds these blockquotes and
     // replaces them with a fully-sized iframe (auto height — no cropping).
