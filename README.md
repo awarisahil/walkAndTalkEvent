@@ -1,7 +1,6 @@
 # Walk & Talk Event — Event Platform
 
-**Live site:** coming soon
-
+**Live site:** https://walkandtalk-three.vercel.app/
 An approval-first event management and ticketing platform (Luma-style). An admin
 publishes events; customers request tickets; the admin reviews each request and
 approves or rejects it; approved customers pay; a verified payment produces
