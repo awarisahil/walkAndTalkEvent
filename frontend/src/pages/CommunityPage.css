@@ -88,7 +88,8 @@
 
 .community-media-video {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
   display: block;
   background: #0c0a09;
 }
