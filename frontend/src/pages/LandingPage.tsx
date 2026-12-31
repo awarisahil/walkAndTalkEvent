@@ -21,7 +21,7 @@ export default function LandingPage() {
         <div className="container landing-hero-inner">
           <p className="landing-hero-eyebrow">Walk &amp; Talk Events</p>
           <h1 className="landing-hero-title">
-            Gatherings worth
+            Gatherings worths
             <br />
             showing up for.
           </h1>
